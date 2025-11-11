@@ -1,0 +1,257 @@
+/* --- CSS Varianty (Dark Tech Theme) --- */
+:root {
+    --primary-color: #34D399; 
+    --primary-dark: #059669; 
+    --text-color: #F8FAFC; 
+    --text-dark: #1F2937; 
+    --background-color: #0F172A; 
+    --background-alt: #1E293B; 
+    --card-color: #2D3748; 
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+    --border-radius: 6px;
+    --transition-speed: 0.3s;
+}
+
+/* --- Animované Pozadie s Partiklami --- */
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+}
+
+/* --- Globálne nastavenia pre plynulé posúvanie --- */
+html {
+    scroll-behavior: smooth; 
+}
+
+/* --- Animované Pozadie (Gradient) --- */
+@keyframes background-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Consolas', 'Courier New', monospace; 
+    line-height: 1.6;
+    color: var(--text-color);
+    background: linear-gradient(-45deg, #0F172A, #1F293B, #0F172A, #0596691a);
+    background-size: 400% 400%;
+    animation: background-pan 30s ease infinite;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Navigácia (Header) --- */
+header {
+    background-color: rgba(15, 23, 42, 0.95); 
+    backdrop-filter: blur(5px); 
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+nav h1 {
+    font-size: 1.8em;
+    color: var(--primary-color);
+    z-index: 1001; /* Zabezpečí, že titulok bude nad mobilným menu */
+}
+
+nav h1 span {
+    color: var(--text-color);
+}
+
+/* Desktop Navigácia */
+.nav-links {
+    list-style: none;
+    display: flex;
+    transition: transform var(--transition-speed) ease-in-out;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 25px;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0; /* Pridané pre lepšiu klikateľnosť */
+}
+
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width var(--transition-speed);
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+/* Skrytie hamburger tlačidla na desktope */
+.menu-toggle {
+    display: none;
+}
+
+/* --- Tlačidlá a Sekcie (Bezo zmeny) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 15px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: var(--text-dark);
+}
+
+.btn.primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 211, 153, 0.4);
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.bg-alt {
+    background-color: var(--background-alt);
+    background: var(--background-alt); 
+}
+
+h3 {
+    font-size: 3em;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.section-subtitle {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 1.2em;
+    color: var(--primary-light);
+}
+
+/* --- Ostatné sekcie (Bezo zmeny, kvôli dĺžke kódu) --- */
+.hero {padding: 120px 0;text-align: center;}
+.hero .container {min-height: 50vh;}
+.hero h2 {font-size: 4.5em;margin-bottom: 10px;text-transform: uppercase;letter-spacing: 2px;}
+.hero h2 span {color: var(--primary-color);}
+.hero-content p.greeting {font-size: 1.2em;font-weight: 500;color: var(--primary-light);}
+.hero-content .description {font-size: 1.3em;margin-bottom: 30px;max-width: 700px;margin-left: auto;margin-right: auto;}
+.social-links {margin-top: 30px;}
+.social-links a {color: var(--primary-color);font-size: 2.5em;margin: 0 15px;transition: color 0.3s, transform 0.3s;}
+.social-links a:hover {color: var(--primary-dark);transform: scale(1.1);}
+.skills-list {list-style: none;margin-top: 40px;display: flex;flex-wrap: wrap;gap: 15px;justify-content: center;}
+.skills-list li {background-color: var(--background-color);padding: 12px 25px;border-radius: var(--border-radius);font-weight: 500;box-shadow: var(--shadow);border: 1px solid var(--primary-dark);transition: transform 0.3s;}
+.skills-list li:hover {transform: translateY(-3px);background-color: var(--background-alt);}
+.skills-list li i {color: var(--primary-color);margin-right: 8px;}
+.work-grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));gap: 30px;text-align: center;}
+.work-item {background-color: var(--background-alt);padding: 40px 20px;border-radius: var(--border-radius);box-shadow: var(--shadow);transition: transform 0.3s, background-color 0.3s;}
+.work-item:hover {transform: translateY(-5px);background-color: var(--background-color);border: 1px solid var(--primary-color);}
+.work-item i {font-size: 3.5em;color: var(--primary-color);margin-bottom: 20px;}
+.work-item h4 {margin-bottom: 10px;font-size: 1.6em;color: var(--primary-light);}
+#contact .container {max-width: 700px;text-align: center;}
+.form-group {margin-bottom: 20px;text-align: left;}
+.form-group label {display: block;margin-bottom: 8px;font-weight: 600;color: var(--primary-light);}
+.form-group input, .form-group textarea {width: 100%;padding: 12px;border: 1px solid var(--primary-dark);border-radius: var(--border-radius);background-color: var(--background-color);color: var(--text-color);transition: border-color 0.3s;}
+.form-group input:focus, .form-group textarea:focus {border-color: var(--primary-color);outline: none;}
+.form-group textarea {resize: vertical;}
+.contact-email {margin-top: 40px;font-size: 1.1em;color: var(--primary-light);}
+footer {background-color: var(--background-alt);color: var(--text-color);text-align: center;padding: 25px 0;border-top: 1px solid var(--primary-dark);}
+
+/* --- Responzívny Dizajn (Pre mobily a tablety) --- */
+@media (max-width: 768px) {
+    
+    .section-padding {
+        padding: 60px 0;
+    }
+    
+    /* Zobrazenie Hamburger tlačidla */
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: var(--primary-color);
+        font-size: 1.8em;
+        cursor: pointer;
+        padding: 5px 10px;
+        z-index: 1001;
+    }
+
+    /* Skrytie a upravenie navigácie pre mobil */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        /* Šírka navigácie na mobile, napr. 70% obrazovky */
+        width: 70%; 
+        height: 100vh;
+        background-color: var(--background-alt);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transform: translateX(100%); /* Skryté za pravým okrajom */
+        padding-top: 80px;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Zobrazenie navigácie po kliknutí */
+    .nav-links.open {
+        transform: translateX(0);
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    .nav-links li a {
+        font-size: 1.5em;
+        margin-left: 0;
+    }
+
+    .hero h2 {
+        font-size: 3.5em;
+    }
+
+    .skills-list {
+        gap: 10px;
+    }
+}
